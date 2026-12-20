@@ -23,7 +23,7 @@ android {
 
     signingConfigs {
         create("release") {
-            storeFile = file(project.rootDir.file("calcunix-test.jks"))
+            storeFile = project.rootDir.file("calcunix-test.jks")
             storePassword = System.getenv("RELEASE_KEYSTORE_PASSWORD") ?: ""
             keyAlias = System.getenv("RELEASE_KEY_ALIAS") ?: ""
             keyPassword = System.getenv("RELEASE_KEY_PASSWORD") ?: ""
