@@ -1,4 +1,13 @@
 <resources>
-    <!-- Base application theme. Compose Material 3 handles component theming in code. -->
-    <style name="Theme.Calcunix" parent="android:Theme.Material.Light.NoActionBar" />
+    <!-- Compose Material 3 handles component theming in code; this theme covers the window + splash. -->
+    <style name="Theme.Calcunix" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/window_background</item>
+    </style>
+
+    <style name="Theme.Calcunix.Starting" parent="Theme.SplashScreen">
+        <item name="windowSplashScreenBackground">@color/splash_background</item>
+        <item name="windowSplashScreenAnimatedIcon">@drawable/ic_splash_logo</item>
+        <item name="windowSplashScreenAnimationDuration">300</item>
+        <item name="postSplashScreenTheme">@style/Theme.Calcunix</item>
+    </style>
 </resources>

@@ -4,68 +4,76 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.Alignment
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.tooling.preview.Preview
-import androidx.compose.ui.unit.dp
+import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.lifecycle.viewmodel.compose.viewModel
+import com.alamsajid.calcunix.presentation.CalculatorViewModel
+import com.alamsajid.calcunix.ui.screens.CalculatorCallbacks
+import com.alamsajid.calcunix.ui.screens.CalculatorScreen
 import com.alamsajid.calcunix.ui.theme.CalcunixTheme
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
+        installSplashScreen()
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContent {
-            CalcunixTheme {
-                Surface(
-                    modifier = Modifier.fillMaxSize(),
-                    color = MaterialTheme.colorScheme.background,
-                ) {
-                    BootstrapScreen()
-                }
-            }
+            CalcunixApp()
         }
     }
 }
 
 @Composable
-fun BootstrapScreen(modifier: Modifier = Modifier) {
-    Column(
-        modifier = modifier
-            .fillMaxSize()
-            .padding(24.dp),
-        verticalArrangement = Arrangement.Center,
-        horizontalAlignment = Alignment.CenterHorizontally,
-    ) {
-        Text(
-            text = stringResource(id = R.string.app_name),
-            style = MaterialTheme.typography.headlineLarge,
-            color = MaterialTheme.colorScheme.primary,
-            textAlign = TextAlign.Center,
-        )
-        Text(
-            text = stringResource(id = R.string.bootstrap_message),
-            style = MaterialTheme.typography.bodyLarge,
-            color = MaterialTheme.colorScheme.onBackground,
-            textAlign = TextAlign.Center,
-            modifier = Modifier.padding(top = 12.dp),
+fun CalcunixApp(viewModel: CalculatorViewModel = viewModel()) {
+    val uiState by viewModel.uiState.collectAsStateWithLifecycle()
+    val actions = remember(viewModel) {
+        CalculatorCallbacks(
+            onDigit = viewModel::onDigit,
+            onDecimal = viewModel::onDecimal,
+            onOperator = viewModel::onOperator,
+            onFunction = viewModel::onFunction,
+            onConstant = viewModel::onConstant,
+            onOpenParen = viewModel::onOpenParen,
+            onCloseParen = viewModel::onCloseParen,
+            onPower = viewModel::onPower,
+            onSquare = viewModel::onSquare,
+            onFactorial = viewModel::onFactorial,
+            onPercent = viewModel::onPercent,
+            onToggleSign = viewModel::onToggleSign,
+            onBackspace = viewModel::onBackspace,
+            onEquals = viewModel::onEquals,
+            onAns = viewModel::onAns,
+            onToggleAngleMode = viewModel::onToggleAngleMode,
+            onSetThemeMode = viewModel::onSetThemeMode,
+            onSetDynamicColor = viewModel::onSetDynamicColor,
+            onSetHaptics = viewModel::onSetHaptics,
+            onSetAngleMode = viewModel::onSetAngleMode,
+            onClear = viewModel::clear,
+            onSelectHistory = viewModel::onSelectHistory,
+            onDeleteHistory = viewModel::onDeleteHistory,
+            onClearHistory = viewModel::onClearHistory,
         )
     }
-}
 
-@Preview(showBackground = true)
-@Composable
-private fun BootstrapScreenPreview() {
-    CalcunixTheme {
-        BootstrapScreen()
+    CalcunixTheme(
+        themeMode = uiState.themeMode,
+        dynamicColor = uiState.dynamicColor,
+    ) {
+        Surface(
+            modifier = Modifier.fillMaxSize(),
+            color = MaterialTheme.colorScheme.background,
+        ) {
+            CalculatorScreen(
+                uiState = uiState,
+                actions = actions,
+            )
+        }
     }
 }

@@ -1,19 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="108dp"
     android:height="108dp"
     android:viewportWidth="108"
     android:viewportHeight="108">
-    <!-- Background-safe foreground for Calcunix launcher icon (simple calculator mark) -->
+    <!-- Abstract spark mark: large four-point spark, small companion spark and two accent dots -->
     <path
-        android:fillColor="#0B5F5A"
-        android:pathData="M30,30h48a4,4 0 0 1 4,4v40a4,4 0 0 1 -4,4H30a4,4 0 0 1 -4,-4V34a4,4 0 0 1 4,-4z" />
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M52,29 L57.5,46.5 L75,52 L57.5,57.5 L52,75 L46.5,57.5 L29,52 L46.5,46.5 Z" />
     <path
-        android:fillColor="#E9FFFC"
-        android:pathData="M34,36h40v12H34z" />
+        android:fillColor="#FF9FF5E8"
+        android:pathData="M71,26 L72.8,32.2 L79,34 L72.8,35.8 L71,42 L69.2,35.8 L63,34 L69.2,32.2 Z" />
     <path
-        android:fillColor="#82D5CD"
-        android:pathData="M36,54h8v6h-8zM50,54h8v6h-8zM64,54h8v6h-8zM36,64h8v6h-8zM50,64h8v6h-8zM64,64h8v6h-8z" />
+        android:fillColor="#FF9FF5E8"
+        android:pathData="M35,69 a4,4 0 1,0 0,8 a4,4 0 1,0 0,-8 z" />
     <path
-        android:fillColor="#0B5F5A"
-        android:pathData="M67,39h4v2h2v4h-2v2h-4v-2h-2v-4h2z" />
+        android:fillColor="#FFFFC46B"
+        android:pathData="M71,67 a3,3 0 1,0 0,6 a3,3 0 1,0 0,-6 z" />
 </vector>

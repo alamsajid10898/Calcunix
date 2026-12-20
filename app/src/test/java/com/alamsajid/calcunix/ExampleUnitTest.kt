@@ -5,7 +5,7 @@ import org.junit.Test
 
 /**
  * Minimal local unit test to validate the test task wiring in CI.
- * Real calculator engine tests will be added in Phase 1.
+ * Calculator behavior is covered by CalculatorEngineTest.
  */
 class ExampleUnitTest {
     @Test
