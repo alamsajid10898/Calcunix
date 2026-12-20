@@ -1,3 +1,5 @@
+import java.io.File
+
 plugins {
     id("com.android.application")
     id("org.jetbrains.kotlin.android")
@@ -23,7 +25,7 @@ android {
 
     signingConfigs {
         create("release") {
-            storeFile = java.io.File("${rootDir}/calcunix-test.jks")
+            storeFile = File("${rootDir}/calcunix-test.jks")
             storePassword = System.getenv("RELEASE_KEYSTORE_PASSWORD") ?: ""
             keyAlias = System.getenv("RELEASE_KEY_ALIAS") ?: ""
             keyPassword = System.getenv("RELEASE_KEY_PASSWORD") ?: ""
