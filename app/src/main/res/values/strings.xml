@@ -1,0 +1,4 @@
+<resources>
+    <string name="app_name">Calcunix</string>
+    <string name="bootstrap_message">Project bootstrap is ready. Calculator features will be implemented in the next phases.</string>
+</resources>

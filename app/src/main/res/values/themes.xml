@@ -1,0 +1,4 @@
+<resources>
+    <!-- Base application theme. Compose Material 3 handles component theming in code. -->
+    <style name="Theme.Calcunix" parent="android:Theme.Material.Light.NoActionBar" />
+</resources>

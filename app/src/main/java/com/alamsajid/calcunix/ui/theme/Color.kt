@@ -1,0 +1,41 @@
+package com.alamsajid.calcunix.ui.theme
+
+import androidx.compose.ui.graphics.Color
+
+// Light theme colors
+val PrimaryLight = Color(0xFF0B5F5A)
+val OnPrimaryLight = Color(0xFFFFFFFF)
+val PrimaryContainerLight = Color(0xFF9EF2E9)
+val OnPrimaryContainerLight = Color(0xFF00201E)
+val SecondaryLight = Color(0xFF4A6360)
+val OnSecondaryLight = Color(0xFFFFFFFF)
+val SecondaryContainerLight = Color(0xFFCCE8E4)
+val OnSecondaryContainerLight = Color(0xFF051F1D)
+val TertiaryLight = Color(0xFF456179)
+val OnTertiaryLight = Color(0xFFFFFFFF)
+val BackgroundLight = Color(0xFFF4FBF9)
+val OnBackgroundLight = Color(0xFF161D1C)
+val SurfaceLight = Color(0xFFF4FBF9)
+val OnSurfaceLight = Color(0xFF161D1C)
+val SurfaceVariantLight = Color(0xFFDAE5E2)
+val OnSurfaceVariantLight = Color(0xFF3F4947)
+val OutlineLight = Color(0xFF6F7978)
+
+// Dark theme colors
+val PrimaryDark = Color(0xFF82D5CD)
+val OnPrimaryDark = Color(0xFF003734)
+val PrimaryContainerDark = Color(0xFF00504B)
+val OnPrimaryContainerDark = Color(0xFF9EF2E9)
+val SecondaryDark = Color(0xFFB1CCC8)
+val OnSecondaryDark = Color(0xFF1C3532)
+val SecondaryContainerDark = Color(0xFF334B49)
+val OnSecondaryContainerDark = Color(0xFFCCE8E4)
+val TertiaryDark = Color(0xFFADCAE5)
+val OnTertiaryDark = Color(0xFF143349)
+val BackgroundDark = Color(0xFF0E1514)
+val OnBackgroundDark = Color(0xFFDDE4E2)
+val SurfaceDark = Color(0xFF0E1514)
+val OnSurfaceDark = Color(0xFFDDE4E2)
+val SurfaceVariantDark = Color(0xFF3F4947)
+val OnSurfaceVariantDark = Color(0xFFBEC9C6)
+val OutlineDark = Color(0xFF899391)

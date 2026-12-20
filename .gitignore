@@ -1,0 +1,41 @@
+# Gradle
+.gradle/
+**/build/
+!gradle/wrapper/gradle-wrapper.jar
+!gradle/wrapper/gradle-wrapper.properties
+
+# Local configuration (machine-specific; never commit)
+local.properties
+
+# IntelliJ / Android Studio
+.idea/
+*.iml
+*.ipr
+*.iws
+out/
+
+# Android / Kotlin build outputs
+.cxx/
+.externalNativeBuild/
+.captures/
+*.apk
+*.aab
+*.ap_
+*.dm
+*.dex
+*.class
+
+# Keystores / signing (never commit secrets)
+*.jks
+*.keystore
+keystore.properties
+
+# Logs
+*.log
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Node (not used, but safe to ignore)
+node_modules/
